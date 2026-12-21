@@ -1,0 +1,12 @@
+{
+  "name": "neuroflight-lab",
+  "version": "3.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Autonomous flight simulation with a live deep residual neural network and neuroevolution.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/engine.test.mjs"
+  },
+  "engines": {"node": ">=18"}
+}

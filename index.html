@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a111d">
+    <title>Neuroflight Lab — Autonomous Learning Simulation</title>
+    <meta name="description" content="Watch neural-powered flyers evolve in real time.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="shell">
+        <header class="mast">
+            <div class="brand">
+                <div class="mark"><span></span><i></i><b></b></div>
+                <div>
+                    <h1>NEURO<span>FLIGHT</span><small>LAB</small></h1>
+                    <p>Autonomous neuroevolution simulation</p>
+                </div>
+            </div>
+            <div class="status" id="status"><i></i><span id="statusText">Training live</span></div>
+        </header>
+        <section class="metrics" aria-label="Training statistics">
+            <div class="metric"><label>GENERATION</label><strong id="gen">001</strong><small>Evolution cycle</small>
+            </div>
+            <div class="metric"><label>FLYERS ALIVE</label><strong id="alive">48 <em>/ 48</em></strong>
+                <div class="meter"><i id="aliveBar"></i></div>
+            </div>
+            <div class="metric accent"><label>BEST SCORE</label><strong id="record">0</strong><small>Gates
+                    cleared</small></div>
+            <div class="metric"><label>GEN. BEST</label><strong id="score">0</strong><small>Current generation</small>
+            </div>
+        </section>
+        <section class="workspace">
+            <div class="panel game">
+                <div class="panel-head">
+                    <div class="head-title"><span class="live-icon">⌁</span>
+                        <div>
+                            <h2>Flight arena</h2>
+                            <p>Neural agents learning to navigate gates</p>
+                        </div>
+                    </div><span class="badge" id="arenaSeed">SEED 123</span>
+                </div>
+                <div class="arena-wrap"><canvas id="arena" width="960" height="540"
+                        aria-label="Live autonomous bird training arena"></canvas>
+                    <div class="arena-overlay">
+                        <div class="run-label"><i></i> SIMULATION <span id="simSpeed">8×</span></div>
+                        <div class="gate-label">GATES <b id="gateHUD">00</b></div>
+                    </div>
+                    <div id="pausedOverlay" class="paused-overlay hidden"><span>Ⅱ</span> SIMULATION PAUSED</div>
+                    <div class="legend"><span><i class="legend-lead"></i> Leading agent</span><span><i
+                                class="legend-swarm"></i> Population</span><span><i class="legend-target"></i> Target
+                            gap</span></div>
+                </div>
+                <div class="controls">
+                    <div class="speed-box"><label>TRAINING SPEED</label>
+                        <div class="segments" id="speeds"><button data-speed="1">1×</button><button
+                                data-speed="4">4×</button><button data-speed="8" class="selected">8×</button><button
+                                data-speed="24">24×</button></div>
+                    </div>
+                    <div class="action-box"><button id="pause" class="primary"><span>Ⅱ</span> Pause</button><button
+                            id="evolve" title="Finish the current generation">Evolve</button><button id="reset"
+                            title="Reset experiment">Reset</button></div>
+                </div>
+            </div>
+            <aside class="panel neural">
+                <div class="panel-head">
+                    <div class="head-title"><span class="node-icon">⋮</span>
+                        <div>
+                            <h2>Neural network</h2>
+                            <p>Live leading agent</p>
+                        </div>
+                    </div>
+                    <div class="network-actions"><span class="badge teal">10 HIDDEN LAYERS</span></div>
+                </div>
+                <div class="network-content">
+                    <div class="architecture-bar"><span>5 inputs · 80 hidden neurons · 1 output</span></div>
+                    <div class="network-diagram"><canvas id="network" width="1240" height="550"
+                            aria-label="Live deep neural network with all ten hidden layers, weighted connections, residual paths, and node activations"></canvas>
+                    </div>
+                    <div class="network-meta"><span>705 trainable parameters</span><span>Residual MLP</span></div>
+                    <div class="decision">
+                        <div><small>NETWORK DECISION</small><strong id="decision">GLIDE</strong></div>
+                        <div class="confidence"><span id="activationValue">0.00</span>
+                            <div class="prob"><i id="activationBar"></i><b></b></div><small>Flap threshold: 0.55</small>
+                        </div>
+                    </div>
+                    <div class="network-legend"><span><i class="positive"></i> Positive weight</span><span><i
+                                class="negative"></i> Negative weight</span><span><i class="residual"></i> Residual
+                            path</span></div>
+                </div>
+            </aside>
+        </section>
+        <section class="lower">
+            <div class="panel history-panel">
+                <div class="panel-head">
+                    <div class="head-title"><span class="chart-icon">⌇</span>
+                        <div>
+                            <h2>Learning curve</h2>
+                            <p>Gate scores across completed generations</p>
+                        </div>
+                    </div>
+                    <div class="chart-legend"><span><i></i> Best</span><span><i></i> Average</span></div>
+                </div>
+                <div class="chart-wrap"><canvas id="history" width="760" height="210"
+                        aria-label="Best and average scores by generation"></canvas></div>
+            </div>
+            <div class="panel config">
+                <div class="panel-head">
+                    <div class="head-title"><span class="settings-icon">⊙</span>
+                        <div>
+                            <h2>Evolution settings</h2>
+                            <p>Genetic algorithm</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="setting-row"><label for="mutation">Mutation probability</label><strong
+                        id="mutationValue">15%</strong></div><input id="mutation" type="range" min="5" max="60" step="5"
+                    value="15">
+                <div class="setting-row"><label for="swarm">Show full population</label><label class="switch"><input
+                            id="swarm" type="checkbox" checked><span></span></label></div>
+                <div class="setting-row"><span>Population</span><strong>48 agents</strong></div>
+                <div class="setting-row"><span>Fitness</span><strong>Survival + gates</strong></div><button id="export"
+                    class="export" disabled>Export best genome <span>↓</span></button>
+                <input type="file" id="modelFile" accept=".json,application/json" hidden>
+                <button id="importModel" class="export" type="button">Import Trained Model <span>↑</span></button>
+            </div>
+        </section>
+        <footer><span>NEUROFLIGHT LAB</span><span>5 inputs · 10 hidden layers × 8 neurons · 1 decision · Genetic
+                selection, crossover & mutation</span></footer>
+    </main>
+    <script type="module" src="app.mjs"></script>
+</body>
+
+</html>
