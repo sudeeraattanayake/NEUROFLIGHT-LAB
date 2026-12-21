@@ -9,6 +9,14 @@
 ![Best Score](https://img.shields.io/badge/Observed%20Best%20Score-2339-16A34A)
 ![Status](https://img.shields.io/badge/Status-Functional%20Prototype-success)
 
+## 🖥️ Live Training Dashboard
+
+![Neuroflight Lab — live neural network visualization and training dashboard](assets/neuroflight-lab.webp)
+
+*Actual local experiment: Generation 10, with a recorded best score of 2,339 gates. The screenshot shows the live agent population, ten hidden layers, and learning curve.*
+
+---
+
 ## 📌 Project Overview
 
 **NEUROFLIGHT LAB** is an autonomous AI flight simulation and real-time neural network visualization platform built from scratch using JavaScript.
@@ -158,6 +166,8 @@ NEUROFLIGHT-LAB/
 ├── package.json           # Local run and test commands
 ├── tests/
 │   └── engine.test.mjs    # Engine regression tests
+├── assets/
+│   └── neuroflight-lab.webp # Live dashboard screenshot
 └── README.md              # Technical documentation
 ```
 
